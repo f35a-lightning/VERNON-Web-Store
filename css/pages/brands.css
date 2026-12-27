@@ -1,0 +1,219 @@
+/* ==========================================================================
+   VERNON — Brand Directory Styles (Core Anchors & A–Z Index)
+   File: css/pages/brands.css
+   Loads on: brands.html only
+   Pairs with: js/pages/brands.js
+   ========================================================================== */
+
+.brands-page {
+  padding: 0 var(--pad) var(--space);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* === 1. Page Header & Section Headings === */
+.brands__head {
+  padding: 2.5rem 0 2.25rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.brands__head h1 {
+  font-family: var(--font-display);
+  font-size: 2.95rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.brands__lead {
+  color: var(--muted);
+  max-width: 56ch;
+  margin-top: 0.75rem;
+  font-size: 0.94rem;
+}
+
+.brands__section {
+  margin-bottom: 4.5rem;
+}
+.brands__section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.brands__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 0.35rem;
+}
+
+/* === 2. Core Anchor Brand Cards === */
+.anchor-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.brand-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 185px;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  background: var(--surface-bright);
+  transition: border-color 0.25s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+.brand-card:hover {
+  border-color: rgba(108, 92, 69, 0.5);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(17, 17, 17, 0.055);
+}
+.brand-card__tier {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+.brand-card__name {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  margin: 0.75rem 0 0.4rem;
+  color: var(--ink);
+}
+.brand-card__focus {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.brand-card__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* === 3. Tier Filter Pills & A–Z Index === */
+.tier-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tier-tab {
+  padding: 0.48rem 1rem;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-bright);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.tier-tab:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.tier-tab[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface-bright);
+}
+
+.az-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.az-group__letter {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 400;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--primary);
+  color: var(--primary);
+}
+.az-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 0.2s ease, color 0.2s ease;
+}
+.az-item:hover {
+  padding-left: 0.4rem;
+  color: var(--secondary);
+}
+.az-item__name {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.az-item__tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* === 4. Responsive Breakpoints === */
+@media (max-width: 1024px) {
+  .anchor-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .az-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .brands__head {
+    padding: 1.75rem 0 1.5rem;
+    margin-bottom: 2.25rem;
+  }
+  .brands__head h1 {
+    font-size: 2.25rem;
+  }
+  .brands__section {
+    margin-bottom: 3rem;
+  }
+  .anchor-grid,
+  .az-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .anchor-grid,
+  .az-grid {
+    grid-template-columns: 1fr;
+  }
+  .tier-tab {
+    padding: 0.42rem 0.75rem;
+    font-size: 0.64rem;
+  }
+}

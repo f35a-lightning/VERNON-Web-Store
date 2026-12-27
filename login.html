@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account &amp; Sign In — VERNON</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23f5f3ef'%3EV%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Sign in, manage your VERNON profile details, and view your order history.">
+  <script>try{if(localStorage.getItem('vernon-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Page Stylesheet -->
+  <link rel="stylesheet" href="css/pages/login.css">
+
+  <!-- 1. Data Layer -->
+  <script src="js/data/taxonomy.js" defer></script>
+  <script src="js/data/product-images.js" defer></script>
+  <script src="js/data/product-factory.js" defer></script>
+  <script src="js/data/featured-products.js" defer></script>
+  <script src="js/data/catalog-builder.js" defer></script>
+  <script src="js/data/products.js" defer></script>
+  <!-- 2. Shared UI Components -->
+  <script src="js/components/header.js" defer></script>
+  <script src="js/components/cart.js" defer></script>
+  <script src="js/components/product-card.js" defer></script>
+  <script src="js/components/search.js" defer></script>
+  <!-- 3. Page Controller -->
+  <script src="js/pages/login.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ========== SHARED HEADER ========== -->
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="logo">VERNON</a>
+
+    <ul class="nav__links">
+      <li class="nav__item"><a href="catalog.html">New Arrival</a><div class="mega" data-mega="new-arrival"></div></li>
+      <li class="nav__item"><a href="brands.html">Brand</a><div class="mega" data-mega="brand"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=clothing">Clothing</a><div class="mega" data-mega="clothing"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=shoes">Shoes</a><div class="mega" data-mega="shoes"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=accessories">Accessories</a><div class="mega" data-mega="accessories"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=bags">Bags</a><div class="mega" data-mega="bags"></div></li>
+    </ul>
+
+    <div class="nav__actions">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Toggle Light / Dark Mode">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Search" title="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <a class="icon-btn" id="nav-account-link" href="login.html" aria-label="Account" title="Account">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+        <span class="account-dot" id="account-dot" hidden></span>
+      </a>
+      <button class="icon-btn" type="button" id="cart-open" aria-label="Open cart" title="Shopping Bag">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <span class="badge" id="cart-count">0</span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" id="menu-toggle" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div id="mobile-menu-list"></div>
+  </div>
+</header>
+
+<main id="main" class="auth-page">
+  <nav class="breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li>Account</li>
+    </ol>
+  </nav>
+
+  <!-- Page Intro Header -->
+  <header class="auth-intro">
+    <p class="auth-intro__kicker">VERNON Client Account</p>
+    <h1 id="auth-page-title">Member Access</h1>
+    <p class="auth-intro__sub" id="auth-page-sub">Sign in to auto-fill your checkout details or create a new VERNON account in seconds.</p>
+  </header>
+
+  <!-- ========== LOGGED-OUT VIEW: SIGN IN & CREATE ACCOUNT ========== -->
+  <section class="auth-shell" id="auth-forms-card">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab is-active" id="tab-signin" data-tab="signin">Sign In</button>
+        <button type="button" class="auth-tab" id="tab-register" data-tab="register">Create Account</button>
+      </div>
+
+      <!-- Tab 1: Sign In Form -->
+      <div class="auth-panel" id="panel-signin">
+        <h2 class="auth-panel__title">Welcome Back</h2>
+        <p class="auth-panel__desc">Enter your email and password to access your VERNON profile.</p>
+
+        <form class="auth-form" id="signin-form" novalidate>
+          <div class="form-field">
+            <label for="signin-email">Email Address</label>
+            <input type="email" id="signin-email" name="email" placeholder="you@example.com" required>
+            <p class="field-error" id="signin-email-error"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="signin-password">Password</label>
+            <input type="password" id="signin-password" name="password" placeholder="Enter your password" required>
+            <p class="field-error" id="signin-password-error"></p>
+          </div>
+
+          <div class="form-check">
+            <input type="checkbox" id="signin-remember" name="remember">
+            <label for="signin-remember">Remember me on this device</label>
+          </div>
+
+          <p class="form-banner-error" id="signin-general-error"></p>
+
+          <button type="submit" class="btn btn--dark btn--block">Sign In</button>
+        </form>
+
+        <p class="auth-demo-hint">Demo account: <strong>demo@vernon.com</strong> / <strong>123456</strong></p>
+      </div>
+
+      <!-- Tab 2: Create Account Form -->
+      <div class="auth-panel" id="panel-register" hidden>
+        <h2 class="auth-panel__title">Create Your Account</h2>
+        <p class="auth-panel__desc">Join VERNON for faster checkout and saved preferences.</p>
+
+        <form class="auth-form" id="register-form" novalidate>
+          <div class="form-field">
+            <label for="register-name">Full Name</label>
+            <input type="text" id="register-name" name="fullName" placeholder="e.g. Sokha Dara" required>
+            <p class="field-error" id="register-name-error"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="register-email">Email Address</label>
+            <input type="email" id="register-email" name="email" placeholder="you@example.com" required>
+            <p class="field-error" id="register-email-error"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="register-password">Password</label>
+            <input type="password" id="register-password" name="password" placeholder="Minimum 6 characters" required>
+            <p class="field-error" id="register-password-error"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="register-confirm">Confirm Password</label>
+            <input type="password" id="register-confirm" name="confirmPassword" placeholder="Re-enter your password" required>
+            <p class="field-error" id="register-confirm-error"></p>
+          </div>
+
+          <p class="form-banner-error" id="register-general-error"></p>
+
+          <button type="submit" class="btn btn--dark btn--block">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LOGGED-IN VIEW: CLIENT ACCOUNT DASHBOARD ========== -->
+  <section class="dashboard" id="auth-session" hidden>
+
+    <!-- Top Account Header Card + 3 Summary Stat Boxes -->
+    <article class="dashboard-card dashboard-header">
+      <div class="dashboard-header__top">
+        <div class="dashboard-header__identity">
+          <div class="profile-avatar" id="profile-avatar">AV</div>
+          <div class="dashboard-header__text">
+            <p class="member-badge">VERNON Member</p>
+            <h2 id="session-heading">Alex Vernon</h2>
+            <p class="dashboard-header__email" id="session-email">demo@vernon.com · VERNON Member</p>
+          </div>
+        </div>
+
+        <div class="dashboard-header__actions">
+          <a class="btn btn--dark" href="catalog.html">Browse Catalog</a>
+          <button type="button" class="btn btn--logout" id="logout-btn">Log Out</button>
+        </div>
+      </div>
+
+      <div class="dashboard-stats">
+        <div class="stat-box">
+          <span class="stat-box__label">Total Orders</span>
+          <strong class="stat-box__value" id="stat-total-orders">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-box__label">Total Spent</span>
+          <strong class="stat-box__value" id="stat-total-spent">$0.00</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-box__label">Account Status</span>
+          <strong class="stat-box__value stat-box__value--status">Verified Member</strong>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2-Column Main Dashboard Grid (Left Profile | Right Order History) -->
+    <div class="dashboard-grid">
+
+      <!-- Left Column: Profile & Saved Delivery Details -->
+      <section class="dashboard-card">
+        <div class="dashboard-section-head">
+          <p class="dashboard-kicker">Saved Details</p>
+          <h2>Profile &amp; Delivery</h2>
+          <p class="dashboard-desc">Keep your contact and shipping info updated for one-click checkout auto-fill.</p>
+        </div>
+
+        <form class="auth-form" id="profile-form" novalidate>
+          <div class="form-field">
+            <label for="profile-name">Full Name</label>
+            <input type="text" id="profile-name" name="fullName" placeholder="Your full name" required>
+            <p class="field-error" id="profile-name-error"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="profile-email">Email Address (Read-Only)</label>
+            <input type="email" id="profile-email" name="email" readonly>
+          </div>
+
+          <div class="form-field">
+            <label for="profile-phone">Phone Number</label>
+            <input type="tel" id="profile-phone" name="phone" placeholder="e.g. 012 345 678">
+            <p class="field-error" id="profile-phone-error"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="profile-address">Default Shipping Address</label>
+            <input type="text" id="profile-address" name="address" placeholder="House No., Street, Sangkat">
+            <p class="field-error" id="profile-address-error"></p>
+          </div>
+
+          <p class="profile-success" id="profile-success" hidden>Profile updated.</p>
+
+          <button type="submit" class="btn btn--dark btn--block">Save Changes</button>
+        </form>
+      </section>
+
+      <!-- Right Column: Order & Transaction History -->
+      <section class="dashboard-card">
+        <div class="dashboard-section-head dashboard-section-head--row">
+          <div>
+            <p class="dashboard-kicker">Transactions</p>
+            <h2>Order &amp; Transaction History</h2>
+          </div>
+          <span class="orders-count-pill" id="orders-count-label">0 orders</span>
+        </div>
+
+        <!-- Payment Filter Tabs + Order ID Search -->
+        <div class="orders-toolbar">
+          <div class="orders-filters" id="orders-filter-group">
+            <button type="button" class="filter-pill is-active" data-payment-filter="all">All</button>
+            <button type="button" class="filter-pill" data-payment-filter="ABA KHQR">KHQR</button>
+            <button type="button" class="filter-pill" data-payment-filter="Credit or Debit Card">Card</button>
+            <button type="button" class="filter-pill" data-payment-filter="Cash on Delivery">Cash on Delivery</button>
+          </div>
+
+          <div class="orders-search">
+            <label for="order-search" class="visually-hidden">Search by Order ID</label>
+            <input type="search" id="order-search" name="orderSearch" placeholder="Search Order ID (e.g. VRN-2026)...">
+          </div>
+        </div>
+
+        <!-- Empty State when user has 0 orders -->
+        <div class="orders-empty" id="orders-empty" hidden>
+          <p class="orders-empty__title" id="orders-empty-title">You haven't placed any orders yet.</p>
+          <p class="orders-empty__sub" id="orders-empty-sub">When you complete a checkout, your order receipt and item breakdown will appear here.</p>
+          <a class="btn btn--dark" id="orders-empty-cta" href="catalog.html">Browse Catalog</a>
+        </div>
+
+        <!-- Dynamic Transaction Cards -->
+        <div class="orders-list" id="orders-list"></div>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<!-- ========== SHARED FOOTER ========== -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <a href="index.html" class="logo">VERNON</a>
+      <p class="footer__tag">Architectural menswear, technical carry, and everyday essentials curated for longevity.</p>
+    </div>
+    <nav>
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="catalog.html">All Products</a></li>
+        <li><a href="catalog.html?category=clothing">Clothing</a></li>
+        <li><a href="catalog.html?category=shoes">Shoes</a></li>
+        <li><a href="catalog.html?category=accessories">Accessories</a></li>
+        <li><a href="catalog.html?category=bags">Bags</a></li>
+      </ul>
+    </nav>
+    <nav>
+      <h3>Client Care</h3>
+      <ul>
+        <li><a href="brands.html">Brand Directory</a></li>
+        <li><a href="checkout.html">Checkout &amp; Delivery</a></li>
+        <li><a href="login.html">My Account</a></li>
+        <li><a href="index.html">Flagship Home</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3>Editorial Dispatch</h3>
+      <p class="footer__dispatch-copy">Receive seasonal lookbooks and private archive releases.</p>
+      <form class="footer__form" id="dispatch-form" novalidate>
+        <label for="dispatch-email" class="visually-hidden">Email address</label>
+        <input class="footer__input" id="dispatch-email" type="email" placeholder="Email address" required>
+        <button class="footer__submit" type="submit">Join</button>
+      </form>
+      <p class="footer__dispatch-status" id="dispatch-status"></p>
+    </div>
+  </div>
+  <div class="footer__legal-row">
+    <p class="footer__legal">© 2026 VERNON Menswear. All rights reserved.</p>
+    <p class="footer__credits">Image Credits: Product &amp; editorial photography via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> &amp; <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> · 3D storefront renders created for VERNON.</p>
+  </div>
+</footer>
+
+<!-- ========== SHARED CART DRAWER ========== -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer__head">
+    <h2>Your Bag</h2>
+    <button class="icon-btn" type="button" id="cart-close" aria-label="Close cart">✕</button>
+  </div>
+  <ul class="drawer__items" id="cart-items"></ul>
+  <div class="drawer__foot">
+    <p class="drawer__total"><span>Subtotal</span><strong id="cart-total">$0.00</strong></p>
+    <a class="btn btn--dark btn--block" href="checkout.html">Proceed to Checkout</a>
+  </div>
+</aside>
+
+</body>
+</html>

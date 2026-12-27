@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog — VERNON</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23f5f3ef'%3EV%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Browse clothing, shoes, accessories and bags at VERNON.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('vernon-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Page Stylesheet -->
+  <link rel="stylesheet" href="css/pages/catalog.css">
+
+  <!-- 1. Data Layer -->
+  <script src="js/data/taxonomy.js" defer></script>
+  <script src="js/data/product-images.js" defer></script>
+  <script src="js/data/product-factory.js" defer></script>
+  <script src="js/data/featured-products.js" defer></script>
+  <script src="js/data/catalog-builder.js" defer></script>
+  <script src="js/data/products.js" defer></script>
+  <!-- 2. Shared UI Components -->
+  <script src="js/components/header.js" defer></script>
+  <script src="js/components/cart.js" defer></script>
+  <script src="js/components/product-card.js" defer></script>
+  <script src="js/components/search.js" defer></script>
+  <!-- 3. Page Controller -->
+  <script src="js/pages/catalog.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ========== SHARED HEADER ========== -->
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="logo">VERNON</a>
+
+    <ul class="nav__links">
+      <li class="nav__item"><a href="catalog.html">New Arrival</a><div class="mega" data-mega="new-arrival"></div></li>
+      <li class="nav__item"><a href="brands.html">Brand</a><div class="mega" data-mega="brand"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=clothing">Clothing</a><div class="mega" data-mega="clothing"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=shoes">Shoes</a><div class="mega" data-mega="shoes"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=accessories">Accessories</a><div class="mega" data-mega="accessories"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=bags">Bags</a><div class="mega" data-mega="bags"></div></li>
+    </ul>
+
+    <div class="nav__actions">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Toggle Light / Dark Mode">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Search" title="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <a class="icon-btn" id="nav-account-link" href="login.html" aria-label="Account" title="Account">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+        <span class="account-dot" id="account-dot" hidden></span>
+      </a>
+      <button class="icon-btn" type="button" id="cart-open" aria-label="Open cart" title="Shopping Bag">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <span class="badge" id="cart-count">0</span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" id="menu-toggle" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div id="mobile-menu-list"></div>
+  </div>
+</header>
+
+<main id="main" class="catalog">
+
+  <!-- Breadcrumb (populated by js/pages/catalog.js) -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol id="breadcrumb">
+      <li><a href="index.html">Home</a></li>
+      <li aria-current="page">Catalog</li>
+    </ol>
+  </nav>
+
+  <!-- Page title + toolbar -->
+  <header class="catalog__head">
+    <div>
+      <h1 id="catalog-title">All Products</h1>
+      <p class="catalog__count" id="result-count" aria-live="polite">0 items</p>
+    </div>
+    <div class="catalog__tools">
+      <a class="back-home" href="index.html">← Back to Home</a>
+      <button class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+      <label class="sort">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <h2 class="visually-hidden">Catalog Filters and Products</h2>
+  <div class="catalog__layout">
+
+    <!-- Dynamic filter sidebar (4 universal + subcategory-specific filters) -->
+    <aside class="filters" id="filters" aria-label="Product filters">
+      <form id="filter-form">
+        <div id="filter-groups"></div>
+        <button type="button" id="clear-filters" class="link-arrow filters__clear">Clear All</button>
+      </form>
+    </aside>
+
+    <!-- Product grid (rendered by js/pages/catalog.js) -->
+    <section aria-label="Products">
+      <div class="active-chips" id="active-chips" hidden></div>
+      <div class="product-grid product-grid--3" id="catalog-grid"></div>
+      <div class="pagination" id="catalog-pagination" hidden>
+        <p class="pagination__status" id="pagination-status" aria-live="polite"></p>
+        <div class="pagination__track" aria-hidden="true">
+          <div class="pagination__fill" id="pagination-fill"></div>
+        </div>
+        <button type="button" class="btn btn--outline pagination__btn" id="load-more-btn">Load More</button>
+      </div>
+      <div class="empty" id="empty-state" hidden>
+        <p>No products match these filters.</p>
+        <button type="button" class="btn btn--dark" id="empty-reset">Clear All</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ========== SHARED FOOTER ========== -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <a href="index.html" class="logo">VERNON</a>
+      <p class="footer__tag">Architectural menswear, technical carry, and everyday essentials curated for longevity.</p>
+    </div>
+    <nav>
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="catalog.html">All Products</a></li>
+        <li><a href="catalog.html?category=clothing">Clothing</a></li>
+        <li><a href="catalog.html?category=shoes">Shoes</a></li>
+        <li><a href="catalog.html?category=accessories">Accessories</a></li>
+        <li><a href="catalog.html?category=bags">Bags</a></li>
+      </ul>
+    </nav>
+    <nav>
+      <h3>Client Care</h3>
+      <ul>
+        <li><a href="brands.html">Brand Directory</a></li>
+        <li><a href="checkout.html">Checkout &amp; Delivery</a></li>
+        <li><a href="login.html">My Account</a></li>
+        <li><a href="index.html">Flagship Home</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3>Editorial Dispatch</h3>
+      <p class="footer__dispatch-copy">Receive seasonal lookbooks and private archive releases.</p>
+      <form class="footer__form" id="dispatch-form" novalidate>
+        <label for="dispatch-email" class="visually-hidden">Email address</label>
+        <input class="footer__input" id="dispatch-email" type="email" placeholder="Email address" required>
+        <button class="footer__submit" type="submit">Join</button>
+      </form>
+      <p class="footer__dispatch-status" id="dispatch-status"></p>
+    </div>
+  </div>
+  <div class="footer__legal-row">
+    <p class="footer__legal">© 2026 VERNON Menswear. All rights reserved.</p>
+    <p class="footer__credits">Image Credits: Product &amp; editorial photography via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> &amp; <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> · 3D storefront renders created for VERNON.</p>
+  </div>
+</footer>
+
+<!-- ========== SHARED CART DRAWER ========== -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer__head">
+    <h2>Your Bag</h2>
+    <button class="icon-btn" type="button" id="cart-close" aria-label="Close cart">✕</button>
+  </div>
+  <ul class="drawer__items" id="cart-items"></ul>
+  <div class="drawer__foot">
+    <p class="drawer__total"><span>Subtotal</span><strong id="cart-total">$0.00</strong></p>
+    <a class="btn btn--dark btn--block" href="checkout.html">Proceed to Checkout</a>
+  </div>
+</aside>
+
+</body>
+</html>

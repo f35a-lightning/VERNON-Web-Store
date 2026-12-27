@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VERNON — Clothing, Shoes, Bags &amp; Accessories</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23f5f3ef'%3EV%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="VERNON — Considered menswear, footwear, bags and accessories from our curated multi-tier brand lineup.">
+  <script>try{if(localStorage.getItem('vernon-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero-frames/frame_001.webp" type="image/webp" fetchpriority="high">
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Page Stylesheets -->
+  <link rel="stylesheet" href="css/pages/home.css">
+  <link rel="stylesheet" href="css/pages/storefront-hero.css">
+
+  <!-- 1. Data Layer -->
+  <script src="js/data/taxonomy.js" defer></script>
+  <script src="js/data/product-images.js" defer></script>
+  <script src="js/data/product-factory.js" defer></script>
+  <script src="js/data/featured-products.js" defer></script>
+  <script src="js/data/catalog-builder.js" defer></script>
+  <script src="js/data/products.js" defer></script>
+  <!-- 2. Shared UI Components -->
+  <script src="js/components/header.js" defer></script>
+  <script src="js/components/cart.js" defer></script>
+  <script src="js/components/product-card.js" defer></script>
+  <script src="js/components/search.js" defer></script>
+  <!-- 3. Page Controllers -->
+  <script src="js/pages/storefront-hero.js" defer></script>
+  <script src="js/pages/home.js" defer></script>
+</head>
+<body class="home-page" data-hero-state="top">
+
+<a class="skip-link" href="#store-interior">Skip to content</a>
+
+<!-- ========== SHARED HEADER ========== -->
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="logo">VERNON</a>
+
+    <ul class="nav__links">
+      <li class="nav__item"><a href="catalog.html">New Arrival</a><div class="mega" data-mega="new-arrival"></div></li>
+      <li class="nav__item"><a href="brands.html">Brand</a><div class="mega" data-mega="brand"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=clothing">Clothing</a><div class="mega" data-mega="clothing"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=shoes">Shoes</a><div class="mega" data-mega="shoes"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=accessories">Accessories</a><div class="mega" data-mega="accessories"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=bags">Bags</a><div class="mega" data-mega="bags"></div></li>
+    </ul>
+
+    <div class="nav__actions">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Toggle Light / Dark Mode">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Search" title="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <a class="icon-btn" id="nav-account-link" href="login.html" aria-label="Account" title="Account">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+        <span class="account-dot" id="account-dot" hidden></span>
+      </a>
+      <button class="icon-btn" type="button" id="cart-open" aria-label="Open cart" title="Shopping Bag">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <span class="badge" id="cart-count">0</span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" id="menu-toggle" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div id="mobile-menu-list"></div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ========== 3D SCROLL-SCRUBBED STOREFRONT HERO (VERNON) ========== -->
+  <section
+    class="storefront-hero"
+    data-storefront-hero
+    data-frame-count="90"
+    data-frame-base="assets/hero-frames/frame_"
+    data-frame-base-dark="assets/hero-frames-dark/frame_"
+    data-frame-ext=".webp"
+    aria-label="VERNON Flagship Storefront Entrance"
+  >
+    <div class="storefront-hero__stage" data-hero-stage>
+      <canvas
+        class="storefront-hero__canvas"
+        data-hero-canvas
+        role="img"
+        aria-label="Interactive 3D architectural entrance to the VERNON flagship boutique"
+      ></canvas>
+
+      <noscript>
+        <img
+          class="storefront-hero__noscript-img"
+          src="assets/hero-frames/frame_001.webp"
+          alt="VERNON architectural flagship storefront facade"
+        >
+      </noscript>
+
+      <!-- Minimal scroll cue button (click or scroll to enter) -->
+      <div class="storefront-hero__cue-wrap" data-hero-cue>
+        <button type="button" class="storefront-hero__cue" data-hero-cue-btn aria-label="Scroll or tap to enter VERNON storefront">
+          <span class="storefront-hero__cue-label">Scroll to enter</span>
+          <span class="storefront-hero__cue-stem"></span>
+          <svg class="storefront-hero__cue-chevron" viewBox="0 0 14 8">
+            <path d="M1 1l6 6 6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Theme switcher pill on the hero facade (toggles Light / Dark 3D storefront) -->
+      <button type="button" class="storefront-hero__theme theme-toggle" data-hero-theme data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span data-theme-label>Dark</span>
+      </button>
+
+      <!-- Subtle quick-skip button for repeat visitors & keyboard accessibility -->
+      <button type="button" class="storefront-hero__skip" data-hero-skip aria-label="Skip storefront entrance animation">
+        <span>Enter</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 3v10M4 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <!-- Sunlit interior gallery wall editorial reveal -->
+      <div class="storefront-hero__reveal" data-hero-reveal aria-hidden="true">
+        <div class="storefront-hero__reveal-inner">
+          <p class="storefront-hero__eyebrow">VERNON · Flagship Collection</p>
+          <h1 class="storefront-hero__title">Built to last,<br>made to move.</h1>
+          <p class="storefront-hero__sub">Considered clothing, footwear, timepieces, and everyday carry — curated across 21 iconic labels.</p>
+          <div class="storefront-hero__actions">
+            <a class="btn btn--dark" href="catalog.html">Shop New Arrivals</a>
+            <a class="btn btn--outline-dark" href="brands.html">Explore Brands</a>
+          </div>
+          <nav class="storefront-hero__depts" aria-label="Flagship departments">
+            <a href="catalog.html?category=clothing">Clothing</a>
+            <a href="catalog.html?category=shoes">Footwear</a>
+            <a href="catalog.html?category=bags">Everyday Carry</a>
+            <a href="catalog.html?category=accessories">Timepieces &amp; Accessories</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Whisper-thin scroll progress hairline -->
+      <div class="storefront-hero__progress" data-hero-progress aria-hidden="true">
+        <div class="storefront-hero__progress-bar" data-hero-progress-bar></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reduced-motion editorial welcome (shown only when prefers-reduced-motion: reduce) -->
+  <section class="storefront-fallback-welcome">
+    <div class="storefront-hero__reveal-inner">
+      <p class="storefront-hero__eyebrow">VERNON · Flagship Collection</p>
+      <h2 class="storefront-hero__title">Built to last,<br>made to move.</h2>
+      <p class="storefront-hero__sub">Considered clothing, footwear, timepieces, and everyday carry — curated across 21 iconic labels.</p>
+      <div class="storefront-hero__actions">
+        <a class="btn btn--dark" href="catalog.html">Shop New Arrivals</a>
+        <a class="btn btn--outline-dark" href="brands.html">Explore Brands</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CURATED DEPARTMENTS ATELIER STRIP (seamless #F6F6F6 continuation) ========== -->
+  <section class="atelier-strip reveal-on-scroll" id="store-interior" aria-labelledby="atelier-title">
+    <div class="atelier-strip__inner">
+      <div class="atelier-strip__header">
+        <h2 id="atelier-title" class="atelier-strip__kicker">Inside the Flagship · Four Departments</h2>
+        <p class="atelier-strip__note">Every piece displayed in our atelier, edited for longevity, proportion, and daily utility.</p>
+      </div>
+
+      <div class="atelier-grid">
+        <a class="atelier-card" href="catalog.html?category=clothing">
+          <div class="atelier-card__top">
+            <span class="atelier-card__index">01</span>
+            <span class="atelier-card__arrow" aria-hidden="true">→</span>
+          </div>
+          <div>
+            <h3>Clothing</h3>
+            <p>Crisp shirting, heavyweight knits, relaxed outerwear, and architectural tailoring.</p>
+          </div>
+          <span class="atelier-card__brands">UNIQLO · COS · Polo Ralph Lauren</span>
+        </a>
+
+        <a class="atelier-card" href="catalog.html?category=shoes">
+          <div class="atelier-card__top">
+            <span class="atelier-card__index">02</span>
+            <span class="atelier-card__arrow" aria-hidden="true">→</span>
+          </div>
+          <div>
+            <h3>Footwear</h3>
+            <p>Heritage runners, Goodyear-welted boots, and understated leather dress silhouettes.</p>
+          </div>
+          <span class="atelier-card__brands">New Balance · Nike · Dr. Martens</span>
+        </a>
+
+        <a class="atelier-card" href="catalog.html?category=bags">
+          <div class="atelier-card__top">
+            <span class="atelier-card__index">03</span>
+            <span class="atelier-card__arrow" aria-hidden="true">→</span>
+          </div>
+          <div>
+            <h3>Everyday Carry</h3>
+            <p>Structured commuter packs, modular slings, and leather weekender duffels.</p>
+          </div>
+          <span class="atelier-card__brands">Bellroy · Peak Design · Herschel</span>
+        </a>
+
+        <a class="atelier-card" href="catalog.html?category=accessories">
+          <div class="atelier-card__top">
+            <span class="atelier-card__index">04</span>
+            <span class="atelier-card__arrow" aria-hidden="true">→</span>
+          </div>
+          <div>
+            <h3>Accessories</h3>
+            <p>Mechanical field watches, vegetable-tanned leather goods, and classic eyewear.</p>
+          </div>
+          <span class="atelier-card__brands">Seiko · Ray-Ban · Casio · Timex</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SHOP BY OCCASION (Stitch architectural 3 × 2 card grid) ========== -->
+  <section class="occasions reveal-on-scroll" aria-labelledby="occasion-title">
+    <div class="section-head">
+      <div class="section-head__group">
+        <p class="section-head__kicker">Curated Scenarios</p>
+        <h2 id="occasion-title">Shop by Occasion</h2>
+      </div>
+      <a class="link-arrow" href="catalog.html">View All Edits</a>
+    </div>
+
+    <div class="occasion-grid">
+      <a class="tile" href="catalog.html?occasion=Work%20%26%20Office">
+        <span class="tile__media">
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=70" alt="Man buttoning a dark suit jacket" loading="lazy">
+        </span>
+        <span class="tile__label">Work &amp; Office</span>
+      </a>
+      <a class="tile" href="catalog.html?occasion=Travel">
+        <span class="tile__media">
+          <img src="https://images.unsplash.com/photo-1559582798-678dfc71ccd8?auto=format&fit=crop&w=900&q=70" alt="Man in a camel coat carrying a leather duffel bag" loading="lazy">
+        </span>
+        <span class="tile__label">Travel</span>
+      </a>
+      <a class="tile" href="catalog.html?occasion=Everyday">
+        <span class="tile__media">
+          <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=900&q=70" alt="Man in a muted sweatshirt and jeans leaning on a wall" loading="lazy">
+        </span>
+        <span class="tile__label">Everyday</span>
+      </a>
+      <a class="tile" href="catalog.html?occasion=Campus">
+        <span class="tile__media">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=70" alt="Students studying together with laptops" loading="lazy">
+        </span>
+        <span class="tile__label">Campus</span>
+      </a>
+      <a class="tile" href="catalog.html?occasion=Active%20%26%20Sport">
+        <span class="tile__media">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=70" alt="Athlete lifting a barbell in a gym" loading="lazy">
+        </span>
+        <span class="tile__label">Active &amp; Sport</span>
+      </a>
+      <a class="tile" href="catalog.html?occasion=Evening">
+        <span class="tile__media">
+          <img src="https://images.unsplash.com/photo-1600091166971-7f9faad6c1e2?auto=format&fit=crop&w=900&q=70" alt="Checked dinner jacket with bow tie on a tailor's mannequin" loading="lazy">
+        </span>
+        <span class="tile__label">Evening</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== TRENDING NOW (rendered with real-time swatches by js/pages/home.js) ========== -->
+  <section class="trending reveal-on-scroll" id="trending" aria-labelledby="trending-title">
+    <div class="section-head">
+      <div class="section-head__group">
+        <p class="section-head__kicker">Selected Pieces</p>
+        <h2 id="trending-title">Trending Now</h2>
+      </div>
+      <a class="link-arrow" href="catalog.html">Shop All Items</a>
+    </div>
+    <div class="product-grid" id="trending-grid"></div>
+  </section>
+
+  <!-- ========== TRUST BAR ========== -->
+  <section class="trust">
+    <h2 class="visually-hidden">Our Promises</h2>
+    <div class="trust__inner">
+      <div class="trust__item">
+        <svg class="trust__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z" />
+          <circle cx="5.5" cy="18.5" r="2.5" />
+          <circle cx="18.5" cy="18.5" r="2.5" />
+        </svg>
+        <div>
+          <h3>Complimentary Express Delivery</h3>
+          <p>Free tracked shipping on all orders over $75, dispatched within 24 hours.</p>
+        </div>
+      </div>
+      <div class="trust__item">
+        <svg class="trust__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        <div>
+          <h3>Authenticated Craft</h3>
+          <p>Direct partnerships with heritage mills, tanneries, and technical ateliers.</p>
+        </div>
+      </div>
+      <div class="trust__item">
+        <svg class="trust__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <div>
+          <h3>30-Day Effortless Returns</h3>
+          <p>Prepaid courier pickup or in-store exchange at any VERNON flagship.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========== SHARED FOOTER ========== -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <a href="index.html" class="logo">VERNON</a>
+      <p class="footer__tag">Architectural menswear, technical carry, and everyday essentials curated for longevity.</p>
+    </div>
+    <nav>
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="catalog.html">All Products</a></li>
+        <li><a href="catalog.html?category=clothing">Clothing</a></li>
+        <li><a href="catalog.html?category=shoes">Shoes</a></li>
+        <li><a href="catalog.html?category=accessories">Accessories</a></li>
+        <li><a href="catalog.html?category=bags">Bags</a></li>
+      </ul>
+    </nav>
+    <nav>
+      <h3>Client Care</h3>
+      <ul>
+        <li><a href="brands.html">Brand Directory</a></li>
+        <li><a href="checkout.html">Checkout &amp; Delivery</a></li>
+        <li><a href="login.html">My Account</a></li>
+        <li><a href="index.html">Flagship Home</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3>Editorial Dispatch</h3>
+      <p class="footer__dispatch-copy">Receive seasonal lookbooks and private archive releases.</p>
+      <form class="footer__form" id="dispatch-form" novalidate>
+        <label for="dispatch-email" class="visually-hidden">Email address</label>
+        <input class="footer__input" id="dispatch-email" type="email" placeholder="Email address" required>
+        <button class="footer__submit" type="submit">Join</button>
+      </form>
+      <p class="footer__dispatch-status" id="dispatch-status"></p>
+    </div>
+  </div>
+  <div class="footer__legal-row">
+    <p class="footer__legal">© 2026 VERNON Menswear. All rights reserved.</p>
+    <p class="footer__credits">Image Credits: Product &amp; editorial photography via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> &amp; <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> · 3D storefront renders created for VERNON.</p>
+  </div>
+</footer>
+
+<!-- ========== SHARED CART DRAWER ========== -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer__head">
+    <h2>Your Bag</h2>
+    <button class="icon-btn" type="button" id="cart-close" aria-label="Close cart">✕</button>
+  </div>
+  <ul class="drawer__items" id="cart-items"></ul>
+  <div class="drawer__foot">
+    <p class="drawer__total"><span>Subtotal</span><strong id="cart-total">$0.00</strong></p>
+    <a class="btn btn--dark btn--block" href="checkout.html">Proceed to Checkout</a>
+  </div>
+</aside>
+
+</body>
+</html>
